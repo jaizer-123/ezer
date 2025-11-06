@@ -1,0 +1,71 @@
+<div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Browse Items</h1>
+        {{#if user}}
+            <a href="/report-item" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                <i class="fas fa-plus mr-2"></i>Report Item
+            </a>
+        {{/if}}
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-4 rounded-lg shadow mb-6">
+        <form action="/items" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input type="text" name="search" placeholder="Search items..." value="{{filters.search}}" class="border rounded px-3 py-2">
+            <select name="category" class="border rounded px-3 py-2">
+                <option value="">All Categories</option>
+                <option value="electronics" {{#if (eq filters.category 'electronics')}}selected{{/if}}>Electronics</option>
+                <option value="books" {{#if (eq filters.category 'books')}}selected{{/if}}>Books</option>
+                <option value="clothing" {{#if (eq filters.category 'clothing')}}selected{{/if}}>Clothing</option>
+                <option value="accessories" {{#if (eq filters.category 'accessories')}}selected{{/if}}>Accessories</option>
+                <option value="other" {{#if (eq filters.category 'other')}}selected{{/if}}>Other</option>
+            </select>
+            <select name="status" class="border rounded px-3 py-2">
+                <option value="">All Status</option>
+                <option value="pending" {{#if (eq filters.status 'pending')}}selected{{/if}}>Pending</option>
+                <option value="resolved" {{#if (eq filters.status 'resolved')}}selected{{/if}}>Resolved</option>
+            </select>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Filter</button>
+        </form>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {{#each items}}
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
+                {{#if this.image}}
+                    <img src="/uploads/{{this.image}}" alt="{{this.title}}" class="w-full h-48 object-cover rounded-t-lg">
+                {{else}}
+                    <div class="w-full h-48 bg-gray-200 rounded-t-lg flex items-center justify-center">
+                        <i class="fas fa-image text-gray-400 text-4xl"></i>
+                    </div>
+                {{/if}}
+                <div class="p-4">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-semibold text-lg">{{this.title}}</h3>
+                        <span class="bg-{{#if (eq this.itemType 'lost')}}red{{else}}green{{/if}}-100 text-{{#if (eq this.itemType 'lost')}}red{{else}}green{{/if}}-800 text-xs px-2 py-1 rounded">
+                            {{this.itemType}}
+                        </span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">{{this.description}}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500">
+                        <span><i class="fas fa-map-marker-alt mr-1"></i>{{this.location}}</span>
+                        <span>{{formatDate this.createdAt}}</span>
+                    </div>
+                    <div class="mt-3 flex justify-between items-center">
+                        <span class="text-sm">By: {{this.User.name}}</span>
+                        <a href="/items/{{this.id}}" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {{else}}
+            <div class="col-span-3 text-center py-12">
+                <i class="fas fa-search text-gray-400 text-6xl mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-600">No items found</h3>
+                <p class="text-gray-500">Try adjusting your search filters</p>
+            </div>
+        {{/each}}
+    </div>
+</div>

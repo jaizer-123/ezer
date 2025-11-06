@@ -1,0 +1,114 @@
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Admin Dashboard</h1>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-lg shadow">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-blue-600">{{totalUsers}}</div>
+                <div class="text-gray-600">Total Users</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-green-600">{{totalItems}}</div>
+                <div class="text-gray-600">Total Items</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-purple-600">{{foundItems}}</div>
+                <div class="text-gray-600">Found Items</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-orange-600">{{lostItems}}</div>
+                <div class="text-gray-600">Lost Items</div>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-teal-600">{{resolvedItems}}</div>
+                <div class="text-gray-600">Resolved</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <a href="/admin/users" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                    <i class="fas fa-users text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold">Manage Users</h3>
+                    <p class="text-sm text-gray-600">User management</p>
+                </div>
+            </div>
+        </a>
+        <a href="/reports" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                    <i class="fas fa-chart-bar text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold">Reports</h3>
+                    <p class="text-sm text-gray-600">Generate reports</p>
+                </div>
+            </div>
+        </a>
+        <a href="/admin/settings" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+                    <i class="fas fa-cog text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold">Settings</h3>
+                    <p class="text-sm text-gray-600">System configuration</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="bg-white rounded-lg shadow">
+        <div class="px-6 py-4 border-b">
+            <h2 class="text-xl font-semibold">Recent Activity</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Item</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reporter</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {{#each recentItems}}
+                        <tr>
+                            <td class="px-6 py-4">
+                                <div class="font-medium">{{this.title}}</div>
+                                <div class="text-sm text-gray-500">{{this.category}}</div>
+                            </td>
+                            <td class="px-6 py-4">{{this.User.name}}</td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs rounded {{#if (eq this.itemType 'lost')}}bg-red-100 text-red-800{{else}}bg-green-100 text-green-800{{/if}}">
+                                    {{this.itemType}}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm">{{formatDate this.createdAt}}</td>
+                        </tr>
+                    {{else}}
+                        <tr>
+                            <td colspan="4" class="px-6 py-4 text-center text-gray-500">No recent activity</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

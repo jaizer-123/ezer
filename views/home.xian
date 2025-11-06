@@ -1,0 +1,82 @@
+{{>head}}
+
+<div class="container mx-auto px-4 py-8">
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-bold text-gray-800 mb-4">Lost & Found System</h1>
+        <p class="text-xl text-gray-600 mb-8">Reuniting lost items with their owners</p>
+        <div class="space-x-4">
+            <a href="/items" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                Browse Items
+            </a>
+            {{#if user}}
+                <a href="/report-item" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+                    Report Item
+                </a>
+            {{else}}
+                <a href="/register" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+                    Get Started
+                </a>
+            {{/if}}
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+            <div class="text-3xl font-bold text-blue-600">{{totalItems}}</div>
+            <div class="text-gray-600">Total Items</div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+            <div class="text-3xl font-bold text-green-600">{{resolvedItems}}</div>
+            <div class="text-gray-600">Resolved Cases</div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+            <div class="text-3xl font-bold text-purple-600">{{successRate}}%</div>
+            <div class="text-gray-600">Success Rate</div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+            <div class="text-3xl font-bold text-orange-600">24/7</div>
+            <div class="text-gray-600">Active</div>
+        </div>
+    </div>
+
+    <!-- Recent Items -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Lost Items -->
+        <div class="bg-white rounded-lg shadow">
+            <div class="bg-red-600 text-white p-4 rounded-t-lg">
+                <h2 class="text-xl font-bold">Recently Lost Items</h2>
+            </div>
+            <div class="p-4">
+                {{#each recentLostItems}}
+                    <div class="border-b border-gray-200 py-3 last:border-b-0">
+                        <h3 class="font-semibold">{{this.title}}</h3>
+                        <p class="text-gray-600 text-sm">{{this.location}} • {{formatDate this.createdAt}}</p>
+                    </div>
+                {{else}}
+                    <p class="text-gray-500 text-center py-4">No lost items reported recently</p>
+                {{/each}}
+            </div>
+        </div>
+
+        <!-- Found Items -->
+        <div class="bg-white rounded-lg shadow">
+            <div class="bg-green-600 text-white p-4 rounded-t-lg">
+                <h2 class="text-xl font-bold">Recently Found Items</h2>
+            </div>
+            <div class="p-4">
+                {{#each recentFoundItems}}
+                    <div class="border-b border-gray-200 py-3 last:border-b-0">
+                        <h3 class="font-semibold">{{this.title}}</h3>
+                        <p class="text-gray-600 text-sm">{{this.location}} • {{formatDate this.createdAt}}</p>
+                    </div>
+                {{else}}
+                    <p class="text-gray-500 text-center py-4">No found items reported recently</p>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+</div>
+
+{{>footer}}

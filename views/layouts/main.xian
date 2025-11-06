@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - Lost & Found System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="/" class="text-xl font-bold">Lost & Found System</a>
+                
+                <div class="flex items-center space-x-4">
+                    {{#if user}}
+                        <span>Welcome, {{user.name}}</span>
+                        <div class="dropdown relative">
+                            <button class="flex items-center space-x-2">
+                                <i class="fas fa-user"></i>
+                                <span>{{user.role}}</span>
+                            </button>
+                            <div class="dropdown-menu absolute hidden bg-white text-gray-800 rounded shadow-lg mt-2">
+                                <a href="/profile" class="block px-4 py-2 hover:bg-gray-100">Profile</a>
+                                {{#if (eq user.role 'user')}}
+                                    <a href="/my-items" class="block px-4 py-2 hover:bg-gray-100">My Items</a>
+                                {{/if}}
+                                {{#if (eq user.role 'staff')}}
+                                    <a href="/staff/dashboard" class="block px-4 py-2 hover:bg-gray-100">Staff Dashboard</a>
+                                {{/if}}
+                                {{#if (eq user.role 'admin')}}
+                                    <a href="/admin/dashboard" class="block px-4 py-2 hover:bg-gray-100">Admin Dashboard</a>
+                                {{/if}}
+                                <form action="/logout" method="POST" class="block">
+                                    <button type="submit" class="w-full text-left px-4 py-2 hover:bg-gray-100">Logout</button>
+                                </form>
+                            </div>
+                        </div>
+                    {{else}}
+                        <a href="/login" class="hover:text-blue-200">Login</a>
+                        <a href="/register" class="bg-blue-500 px-4 py-2 rounded hover:bg-blue-400">Register</a>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {{#if success_msg}}
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative">
+            {{success_msg}}
+        </div>
+    {{/if}}
+    {{#if error_msg}}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
+            {{error_msg}}
+        </div>
+    {{/if}}
+
+    <!-- Main Content -->
+    <main>
+        {{{body}}}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Lost & Found System. All rights reserved.</p>
+            <div class="mt-4 space-x-4">
+                <a href="/about" class="hover:text-blue-300">About</a>
+                <a href="/contact" class="hover:text-blue-300">Contact</a>
+                <a href="/faq" class="hover:text-blue-300">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dropdown functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('click', function(e) {
+                    const menu = this.querySelector('.dropdown-menu');
+                    menu.classList.toggle('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

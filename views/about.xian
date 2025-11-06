@@ -1,0 +1,97 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">About Lost & Found System</h1>
+
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <!-- Mission -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-blue-600">Our Mission</h2>
+            <p class="text-gray-700 leading-relaxed">
+                The Lost & Found System is dedicated to helping students and staff reunite with their lost belongings. 
+                Our platform provides an efficient and user-friendly way to report lost items, search for found items, 
+                and facilitate the return process.
+            </p>
+        </div>
+
+        <!-- How It Works -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-green-600">How It Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full p-4 inline-block mb-3">
+                        <i class="fas fa-search text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">1. Report</h3>
+                    <p class="text-sm text-gray-600">Report lost or found items with detailed descriptions</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 rounded-full p-4 inline-block mb-3">
+                        <i class="fas fa-bell text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">2. Notify</h3>
+                    <p class="text-sm text-gray-600">Our system matches and notifies potential matches</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 rounded-full p-4 inline-block mb-3">
+                        <i class="fas fa-handshake text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">3. Reunite</h3>
+                    <p class="text-sm text-gray-600">Connect with finders to reclaim your belongings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 text-purple-600">Key Features</h2>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Easy item reporting with photo uploads</span>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Advanced search and filtering</span>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Staff-managed resolution process</span>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Secure user authentication</span>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Comprehensive reporting system</span>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                    <span>Mobile-friendly interface</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Statistics -->
+        <div class="bg-blue-50 rounded-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-center">Our Impact</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div>
+                    <div class="text-2xl font-bold text-blue-600">500+</div>
+                    <div class="text-sm text-gray-600">Items Reported</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-green-600">75%</div>
+                    <div class="text-sm text-gray-600">Success Rate</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-purple-600">1000+</div>
+                    <div class="text-sm text-gray-600">Users Served</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-orange-600">24/7</div>
+                    <div class="text-sm text-gray-600">Availability</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,144 @@
+<div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">{{reportTitle}}</h1>
+        <div class="flex space-x-2">
+            <a href="/reports/export/{{report.id}}/csv" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm">
+                <i class="fas fa-file-csv mr-2"></i>Export CSV
+            </a>
+            <a href="/reports/export/{{report.id}}/pdf" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 text-sm">
+                <i class="fas fa-file-pdf mr-2"></i>Export PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters Summary -->
+    {{#if filters}}
+    <div class="bg-blue-50 rounded-lg p-4 mb-6">
+        <h3 class="font-semibold mb-2">Report Filters</h3>
+        <div class="flex flex-wrap gap-4 text-sm">
+            {{#if filters.startDate}}<span><strong>From:</strong> {{filters.startDate}}</span>{{/if}}
+            {{#if filters.endDate}}<span><strong>To:</strong> {{filters.endDate}}</span>{{/if}}
+            {{#if filters.status}}<span><strong>Status:</strong> {{filters.status}}</span>{{/if}}
+            {{#if filters.category}}<span><strong>Category:</strong> {{filters.category}}</span>{{/if}}
+        </div>
+    </div>
+    {{/if}}
+
+    <!-- Report Content -->
+    <div class="bg-white rounded-lg shadow">
+        {{#if (eq filters.reportType 'statistics')}}
+            <!-- Statistics Report -->
+            <div class="p-6">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">{{data.totalItems}}</div>
+                        <div class="text-sm text-gray-600">Total Items</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">{{data.foundItems}}</div>
+                        <div class="text-sm text-gray-600">Found Items</div>
+                    </div>
+                    <div class="text-center p-4 bg-red-50 rounded-lg">
+                        <div class="text-2xl font-bold text-red-600">{{data.lostItems}}</div>
+                        <div class="text-sm text-gray-600">Lost Items</div>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600">{{data.resolvedItems}}</div>
+                        <div class="text-sm text-gray-600">Resolved Items</div>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                        <div class="text-2xl font-bold text-yellow-600">{{data.pendingItems}}</div>
+                        <div class="text-sm text-gray-600">Pending Items</div>
+                    </div>
+                    <div class="text-center p-4 bg-teal-50 rounded-lg">
+                        <div class="text-2xl font-bold text-teal-600">{{data.resolutionRate}}%</div>
+                        <div class="text-sm text-gray-600">Resolution Rate</div>
+                    </div>
+                </div>
+            </div>
+
+        {{else if (eq filters.reportType 'resolutions')}}
+            <!-- Resolutions Report -->
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Item</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Resolution Notes</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Resolved By</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {{#each data}}
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <div class="font-medium">{{this.Item.title}}</div>
+                                    <div class="text-sm text-gray-500">By: {{this.Item.User.name}}</div>
+                                </td>
+                                <td class="px-6 py-4">{{this.resolutionNotes}}</td>
+                                <td class="px-6 py-4">{{this.Staff.name}}</td>
+                                <td class="px-6 py-4 text-sm">{{formatDate this.resolvedAt}}</td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="4" class="px-6 py-4 text-center text-gray-500">No resolutions found</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+
+        {{else}}
+            <!-- Items Report -->
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Item</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reporter</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {{#each data}}
+                            <tr>
+                                <td class="px-6 py-4">
+                                    <div class="font-medium">{{this.title}}</div>
+                                    <div class="text-sm text-gray-500">{{this.category}}</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div>{{this.User.name}}</div>
+                                    <div class="text-sm text-gray-500">{{this.User.email}}</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 text-xs rounded {{#if (eq this.itemType 'lost')}}bg-red-100 text-red-800{{else}}bg-green-100 text-green-800{{/if}}">
+                                        {{this.itemType}}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 text-xs rounded {{#if (eq this.status 'pending')}}bg-yellow-100 text-yellow-800{{else}}bg-green-100 text-green-800{{/if}}">
+                                        {{this.status}}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">{{formatDate this.createdAt}}</td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="5" class="px-6 py-4 text-center text-gray-500">No items found</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        {{/if}}
+    </div>
+
+    <div class="mt-6 text-center">
+        <a href="/reports" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+            Generate Another Report
+        </a>
+    </div>
+</div>

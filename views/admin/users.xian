@@ -1,0 +1,59 @@
+<div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">User Management</h1>
+        <a href="/admin/users/create" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+            <i class="fas fa-plus mr-2"></i>Create User
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Student ID</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Joined</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {{#each users}}
+                        <tr>
+                            <td class="px-6 py-4">
+                                <div class="font-medium">{{this.name}}</div>
+                            </td>
+                            <td class="px-6 py-4">{{this.email}}</td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs rounded capitalize
+                                    {{#if (eq this.role 'admin')}}bg-purple-100 text-purple-800
+                                    {{else if (eq this.role 'staff')}}bg-blue-100 text-blue-800
+                                    {{else}}bg-gray-100 text-gray-800{{/if}}">
+                                    {{this.role}}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">{{this.studentId}}</td>
+                            <td class="px-6 py-4 text-sm">{{formatDate this.createdAt}}</td>
+                            <td class="px-6 py-4">
+                                <div class="flex space-x-2">
+                                    <a href="/admin/users/edit/{{this.id}}" class="text-blue-600 hover:text-blue-900 text-sm">Edit</a>
+                                    {{#unless (eq this.id ../user.id)}}
+                                        <form action="/admin/users/delete/{{this.id}}" method="POST" onsubmit="return confirm('Delete this user?')" class="inline">
+                                            <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Delete</button>
+                                        </form>
+                                    {{/unless}}
+                                </div>
+                            </td>
+                        </tr>
+                    {{else}}
+                        <tr>
+                            <td colspan="6" class="px-6 py-4 text-center text-gray-500">No users found</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">
+        {{#if isEdit}}Edit User{{else}}Create New User{{/if}}
+    </h1>
+
+    <div class="bg-white rounded-lg shadow-lg p-6">
+        <form action="{{#if isEdit}}/admin/users/update/{{user.id}}{{else}}/admin/users/create{{/if}}" method="POST">
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Personal Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                        <input type="text" id="name" name="name" value="{{user.name}}" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                        <input type="email" id="email" name="email" value="{{user.email}}" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="studentId" class="block text-sm font-medium text-gray-700 mb-2">Student ID</label>
+                        <input type="text" id="studentId" name="studentId" value="{{user.studentId}}" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-gray-700 mb-2">Role *</label>
+                        <select id="role" name="role" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="user" {{#if (eq user.role 'user')}}selected{{/if}}>User</option>
+                            <option value="staff" {{#if (eq user.role 'staff')}}selected{{/if}}>Staff</option>
+                            <option value="admin" {{#if (eq user.role 'admin')}}selected{{/if}}>Admin</option>
+                        </select>
+                    </div>
+                </div>
+
+                {{#unless isEdit}}
+                <!-- Password only for new users -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password *</label>
+                    <input type="password" id="password" name="password" required class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                {{/unless}}
+
+                <!-- Actions -->
+                <div class="flex justify-end space-x-4 pt-4">
+                    <a href="/admin/users" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600">Cancel</a>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                        {{#if isEdit}}Update User{{else}}Create User{{/if}}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

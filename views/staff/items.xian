@@ -1,0 +1,108 @@
+{{>head}}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Manage Items</h1>
+
+    <div class="bg-white rounded-lg shadow">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Item</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reporter</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Assigned To</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {{#each items}}
+                        <tr>
+                            <td class="px-6 py-4">
+                                <div class="font-medium">{{this.title}}</div>
+                                <div class="text-sm text-gray-500">{{this.category}}</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div>{{this.User.name}}</div>
+                                <div class="text-sm text-gray-500">{{this.User.email}}</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs rounded {{#if (eq this.itemType 'lost')}}bg-red-100 text-red-800{{else}}bg-green-100 text-green-800{{/if}}">
+                                    {{this.itemType}}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs rounded {{#if (eq this.status 'pending')}}bg-yellow-100 text-yellow-800{{else}}bg-green-100 text-green-800{{/if}}">
+                                    {{this.status}}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                {{#if this.AssignedStaff}}
+                                    {{this.AssignedStaff.name}}
+                                {{else}}
+                                    <span class="text-gray-400">Unassigned</span>
+                                {{/if}}
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex space-x-2">
+                                    {{#unless this.AssignedStaff}}
+                                        <form action="/staff/items/assign/{{this.id}}" method="POST">
+                                            <button type="submit" class="text-blue-600 hover:text-blue-900 text-sm">Assign to Me</button>
+                                        </form>
+                                    {{/if}}
+                                    
+                                    {{#if (eq this.AssignedStaff.id ../user.id)}}
+                                        <!-- Status Update -->
+                                        <form action="/staff/items/status/{{this.id}}" method="POST" class="inline">
+                                            <select name="status" onchange="this.form.submit()" class="text-sm border rounded">
+                                                <option value="pending" {{#if (eq this.status 'pending')}}selected{{/if}}>Pending</option>
+                                                <option value="resolved" {{#if (eq this.status 'resolved')}}selected{{/if}}>Resolved</option>
+                                            </select>
+                                        </form>
+                                        
+                                        <!-- Add Resolution -->
+                                        <button onclick="openResolutionModal('{{this.id}}')" class="text-green-600 hover:text-green-900 text-sm">Add Resolution</button>
+                                    {{/if}}
+                                    
+                                    <a href="/items/{{this.id}}" class="text-gray-600 hover:text-gray-900 text-sm">View</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {{else}}
+                        <tr>
+                            <td colspan="6" class="px-6 py-4 text-center text-gray-500">No items found</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Resolution Modal -->
+<div id="resolutionModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full">
+        <h3 class="text-lg font-semibold mb-4">Add Resolution</h3>
+        <form id="resolutionForm" method="POST">
+            <input type="hidden" name="_method" value="POST">
+            <textarea name="resolutionNotes" required placeholder="Enter resolution details..." class="w-full border rounded p-3 mb-4" rows="4"></textarea>
+            <div class="flex justify-end space-x-4">
+                <button type="button" onclick="closeResolutionModal()" class="bg-gray-500 text-white px-4 py-2 rounded">Cancel</button>
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Submit Resolution</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openResolutionModal(itemId) {
+    const form = document.getElementById('resolutionForm');
+    form.action = `/staff/items/resolution/${itemId}`;
+    document.getElementById('resolutionModal').classList.remove('hidden');
+}
+
+function closeResolutionModal() {
+    document.getElementById('resolutionModal').classList.add('hidden');
+}
+</script>
+{{>footer}}
